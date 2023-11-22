@@ -1,0 +1,29 @@
+{
+  "companies": [
+    {
+      "name": "Company 1",
+      "description": "Company 1 description",
+      "sector": "Sector 1",
+      "products": [
+        {
+          "name": "Product 1",
+          "description": "Product 1 description"
+        },
+        {
+          "name": "Product 2",
+          "description": "Product 2 description"
+        }
+      ],
+      "needs": [
+        {
+          "name": "Need 1",
+          "description": "Need 1 description"
+        },
+        {
+          "name": "Need 2",
+          "description": "Need 2 description"
+        }
+      ]
+    }
+  ]
+}
