@@ -16,10 +16,16 @@ class NeedResponse(BaseModel):
     description: str
 
 
+class Sector(BaseModel):
+    name: str
+    description: str
+
+
 class Company:
-    def __init__(self, name: str, description: str):
+    def __init__(self, name: str, description: str, sector: Sector):
         self.name = name
         self.description = description
+        self.sector = sector
         self.products = []
         self.needs = []
 

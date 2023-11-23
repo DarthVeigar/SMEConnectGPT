@@ -1,0 +1,44 @@
+{
+  "sectors": [
+    {
+      "name": "Manufacturing",
+      "description": "This sector involves the production of goods through various processes, such as machinery, assembly lines, and manual labor. It includes industries like automobile manufacturing, electronics, textiles, food processing, and more."
+    },
+    {
+      "name": "Healthcare and Pharmaceuticals",
+      "description": "This sector encompasses medical services, pharmaceuticals, biotechnology, and healthcare-related products. It includes industries like hospitals, clinics, pharmaceutical companies, medical equipment manufacturers, research and development organizations, and healthcare providers."
+    },
+    {
+      "name": "Information Technology (IT) and Software Development",
+      "description": "This sector focuses on the development, implementation, and management of computer systems, software, networks, and information services. It includes industries like software development, IT consulting, computer hardware manufacturing, telecommunications, and data analysis."
+    },
+    {
+      "name": "Education",
+      "description": "This sector is focused on providing educational services at various levels, including schools, colleges, universities, vocational training centers, and online learning platforms."
+    },
+    {
+      "name": "Energy and Utilities",
+      "description": "This sector involves the production, distribution, and management of energy resources, including electricity, gas, oil, and water. It includes industries like power generation, renewable energy, oil and gas exploration, utility companies, and water management."
+    },
+    {
+      "name": "Tourism and Hospitality",
+      "description": "This sector encompasses travel, accommodation, entertainment, and related services. It includes industries like hotels, restaurants, tour operators, travel agencies, airlines, cruises, and recreational activities."
+    },
+    {
+      "name": "Transportation and Logistics",
+      "description": "This sector involves the movement of goods and people, including transportation services, shipping, logistics, and supply chain management. It includes industries like airlines, railways, trucking companies, shipping companies, freight forwarding, and warehousing."
+    },
+    {
+      "name": "Financial Services",
+      "description": "This sector involves services related to finance and monetary transactions. It includes industries like banking, insurance, investment firms, stock markets, credit card companies, and accounting services."
+    },
+    {
+      "name": "Retail",
+      "description": "This sector involves the sale of goods and services directly to consumers. It includes industries like supermarkets, department stores, e-commerce, specialty stores, and convenience stores."
+    },
+    {
+      "name": "Construction and Real Estate",
+      "description": "This sector encompasses the construction of buildings, infrastructure, and development of real estate properties. It includes industries like residential and commercial construction, architectural firms, real estate development, property management, and real estate agencies."
+    }
+  ]
+}
