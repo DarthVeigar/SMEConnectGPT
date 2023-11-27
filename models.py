@@ -22,7 +22,7 @@ class Sector(BaseModel):
 
 
 class Company:
-    def __init__(self, name: str, description: str, sector: Sector):
+    def __init__(self, name: str, description: str, sector: str):
         self.name = name
         self.description = description
         self.sector = sector

@@ -3,7 +3,7 @@ import json
 from dotenv import load_dotenv
 from openai import OpenAI
 import instructor
-from models import CompanyResponse, Sector
+from models import CompanyResponse, Sector, Company
 
 
 def generate(open_api_key: str):
@@ -23,7 +23,6 @@ def generate(open_api_key: str):
 
     companies_per_sector = 1
     companies = []
-
     for current_sector in sectors_of_interest:
         print(f"Generating {companies_per_sector} companies for the {current_sector} sector")
         # next gets the first
@@ -34,26 +33,39 @@ def generate(open_api_key: str):
         {sector_description}
         """
 
-        prompt = f"""
-        Give me a unique and creative name of a company in the {current_sector} sector and a description of the company that is 
-        very detailed and extensive. The company description should be at least 150 words long and contain something 
-        about the company's history, what they do, and what they are known for and their sustainability efforts. Write 
-        the description that is either neutral or from the company's perspective.
-        """
+        for i in range(companies_per_sector):
+            # Generate company name and description
+            list_of_company_names_prompt = f"""
+            Generate a list of unique and creative company names for the {current_sector} sector.
+            """
 
-        company = client.chat.completions.create(
-            model="gpt-3.5-turbo",
-            temperature=0.5,  # 0 = deterministic, 1 = random
-            response_model=CompanyResponse,
-            max_retries=3,  # number of times to retry in case the response doesn't match the response_model
-            messages=[
-                {
-                    "role": "system", "content": sector_system_prompt,
-                    "role": "user", "content": prompt
-                }
-            ]
-        )
-        companies.append(company)
+            company_name_description_prompt = f"""
+            Pick one of these company names and return it along with a description of the company that is 
+            very detailed and extensive in JSON. The company description should be at least 150 words long and contain something 
+            about the company's history, what they do, and what they are known for and their sustainability efforts. Write 
+            the description that is either neutral or from the company's perspective.
+            """
+
+            company = client.chat.completions.create(
+                model="gpt-3.5-turbo",
+                temperature=0.5,  # 0 = deterministic, 1 = random
+                response_model=CompanyResponse,
+                max_retries=5,  # number of times to retry in case the response doesn't match the response_model
+                messages=[
+                    {"role": "system", "content": sector_system_prompt},
+                    {"role": "user", "content": list_of_company_names_prompt},
+                    {"role": "user", "content": company_name_description_prompt},
+                ]
+            )
+            companies.append(Company(
+                name=company.name,
+                description=company.description,
+                sector=current_sector
+            ))
+
+            # Generate products and services of the company
+
+            # Generate needs of the company
 
     for company in companies:
         print(company.name)
