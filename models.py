@@ -30,7 +30,13 @@ class Company:
         self.needs = []
 
     def add_product(self, product: ProductReponse):
-        self.products.append(product)
+        self.products.append({
+            "name": product.name,
+            "description": product.description
+        })
 
     def add_need(self, need: NeedResponse):
-        self.needs.append(need)
+        self.needs.append({
+            "name": need.name,
+            "description": need.description
+        })
