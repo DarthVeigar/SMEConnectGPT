@@ -21,6 +21,18 @@ class Sector(BaseModel):
     description: str
 
 
+class Product:
+    def __init__(self, name: str, description: str):
+        self.name = name
+        self.description = description
+
+
+class Need:
+    def __init__(self, name: str, description: str):
+        self.name = name
+        self.description = description
+
+
 class Company:
     def __init__(self, name: str, description: str, sector: str):
         self.name = name
@@ -29,14 +41,8 @@ class Company:
         self.products = []
         self.needs = []
 
-    def add_product(self, product: ProductReponse):
-        self.products.append({
-            "name": product.name,
-            "description": product.description
-        })
+    def add_product(self, product: Product):
+        self.products.append(product)
 
-    def add_need(self, need: NeedResponse):
-        self.needs.append({
-            "name": need.name,
-            "description": need.description
-        })
+    def add_need(self, need: Need):
+        self.needs.append(need)
